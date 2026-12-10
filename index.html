@@ -33,6 +33,7 @@
         }
     </style>
     <script>
+        //bazdmeg...
         let adat=[]; 
         async function start() {
             let val = await fetch("https://barsonyj.github.io/json/kisallat/adat.json");
@@ -45,6 +46,7 @@
         id = 0;
         function kov(){
             id ++;
+            console.log(id);
             if (id > (adat.length-1)){
                 id = 0
                 document.getElementById("kep").src =adat[id].kep;
