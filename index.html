@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisállat</title>
+    <style>
+        body{
+            background-color: mediumspringgreen;
+        }
+        #doboz{
+            width: 550px;
+            margin: 0px auto;
+            display: flex;
+        }
+        #kep{
+            width: 300px; height: 200px;
+            border: 1px solid black;
+            border-radius: 10px;
+            box-shadow: 2px 2px 5px black;
+        }
+        #adatdob{
+            width: 500px;
+            margin: 10px auto;
+            background-color: white;
+            border: 1px solid black;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        #nyilak img:hover{
+            cursor: pointer;
+            opacity: 90%;
+        }
+    </style>
+    <script>
+        let adat=[]; 
+        async function start() {
+            let val = await fetch("https://barsonyj.github.io/json/kisallat/adat.json");
+            adat = await val.json();
+            document.getElementById("kep").src =adat[0].kep;
+            document.getElementById("adatdob").innerText = adat[0].leiras;
+        }
+        
+        id = 0;
+        function kov(){
+            id ++;
+            if (id > (adat.length-1)){
+                id = 0
+                document.getElementById("kep").src =adat[id].kep;
+                document.getElementById("adatdob").innerText = adat[id].leiras;
+            }
+            else{
+                document.getElementById("kep").src =adat[id].kep;
+                document.getElementById("adatdob").innerText = adat[id].leiras;
+            }
+        }
+        function elo(){
+            id --;
+            if (id < 0){
+                id = adat.length-1;
+                document.getElementById("kep").src =adat[id].kep;
+                document.getElementById("adatdob").innerText = adat[id].leiras;
+            }
+            else{
+                document.getElementById("kep").src =adat[id].kep;
+                document.getElementById("adatdob").innerText = adat[id].leiras;
+            }
+        }
+
+    </script>
+</head>
+<body onload="start();">
+
+    <div id="doboz">
+        <img src="" id="kep">
+        <div id="nyilak">
+            <img src="kovetkezo.png"  onclick="kov();">
+            <br>
+            <img src="elozo.png" onclick="elo();">
+        </div>
+    </div>
+    <div id="adatdob">
+
+    </div>
+    
+</body>
+</html>
